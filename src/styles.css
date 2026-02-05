@@ -1,0 +1,45 @@
+:root {
+    --bg: #FBFBFB;
+    --crosses: #FF6767;
+    --_O: #67A9FF;
+    
+    font-family: 'Roboto', 'sans-serif';
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+
+
+    font-weight: bold;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+*:not(html):not(body) {
+    
+}
+
+main {
+    width: 100dvw;
+    height: 100dvh;
+}
+
+#cellContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: inherit;
+    height: inherit;
+}
+
+.cell {
+    background-color: black;
+    color: white;
+    padding: 4em;
+    border-radius: 8px;
+}
