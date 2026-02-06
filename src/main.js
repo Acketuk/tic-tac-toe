@@ -23,17 +23,24 @@ cells.forEach((node, i) => {
 
         e.preventDefault();
 
+        
+
         node.textContent = move;
         board[i] = move;
 
-        console.log(board)
+        if(checkWinner(board)){
+            winnerTag.innerText = `Winner - ${checkWinner(board)}`;
+            return;
+        }
+        else if(board.every(pos => pos)){   // no empty cells but checkWinner returned null ? -> Draw 
+            winnerTag.textContent = "Draw";
+            return;
+        }
 
         if(move === TIC) move = TAC;
         else move = TIC;
 
-        if(checkWinner(board)){
-            winnerTag.innerText = `Winner - ${checkWinner(board)}`;
-        }
+        
     } )
 
 
