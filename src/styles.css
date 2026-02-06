@@ -5,11 +5,13 @@
     
     font-family: 'Roboto', 'sans-serif';
     font-size: 16px;
+    /*
     line-height: 1.4;
     letter-spacing: 0.02em;
-
+    */
 
     font-weight: bold;
+    color: black;
 }
 
 *{
@@ -19,27 +21,49 @@
 }
 
 
-*:not(html):not(body) {
-    
-}
 
 main {
     width: 100dvw;
     height: 100dvh;
-}
-
-#cellContainer {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    width: inherit;
-    height: inherit;
+    border: 2px solid green;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(320px, 90vw);
+  margin: 20px auto;
 }
 
 .cell {
+  aspect-ratio: 1 / 1;     /* locks square ratio */
+  display: grid;           /* centers nicely */
+  place-items: center;
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+
+  font-size: 24px;         /* control text size */
+  line-height: 1;          /* prevents vertical inflation */
+  overflow: hidden;    
+  transition: transform .05s ease-out;    /* prevents spill */
+}
+
+button {
     background-color: black;
     color: white;
-    padding: 4em;
-    border-radius: 8px;
+    border-color: transparent;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 20px 10px 20px;
+    transition: all 0.1s ease-in-out;
+    font-size: 1em;
+}
+button:hover {
+    transform: scale(0.95);
+    cursor: pointer;
 }
